@@ -46,7 +46,11 @@ pub fn append(key: String, value: String) -> List(String) {
   ["APPEND", key, value]
 }
 
-pub fn set(key: String, value: String, modifiers: List(String)) -> List(String) {
+pub fn set(
+  key: String,
+  value: String,
+  modifiers: List(String),
+) -> List(String) {
   ["SET", key, value, ..modifiers]
 }
 

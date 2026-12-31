@@ -684,7 +684,9 @@ fn expect_simple_string(value: List(resp.Value)) -> Result(String, Error) {
   }
 }
 
-fn expect_nullable_bulk_string(value: List(resp.Value)) -> Result(String, Error) {
+fn expect_nullable_bulk_string(
+  value: List(resp.Value),
+) -> Result(String, Error) {
   case value {
     [resp.BulkString(str)] -> Ok(str)
     [resp.Null] -> Error(NotFound)
@@ -695,7 +697,9 @@ fn expect_nullable_bulk_string(value: List(resp.Value)) -> Result(String, Error)
   }
 }
 
-fn expect_any_nullable_string(value: List(resp.Value)) -> Result(String, Error) {
+fn expect_any_nullable_string(
+  value: List(resp.Value),
+) -> Result(String, Error) {
   case value {
     [resp.SimpleString(str)] | [resp.BulkString(str)] -> Ok(str)
     [resp.Null] -> Error(NotFound)
@@ -966,7 +970,11 @@ pub fn exists(
 /// Returns `Error(NotFound)` if the key doesn't exist.
 ///
 /// See the [Redis GET documentation](https://redis.io/commands/get) for more details.
-pub fn get(conn: Connection, key: String, timeout: Int) -> Result(String, Error) {
+pub fn get(
+  conn: Connection,
+  key: String,
+  timeout: Int,
+) -> Result(String, Error) {
   commands.get(key)
   |> execute(conn, _, timeout)
   |> result.try(expect_any_nullable_string)
@@ -1714,7 +1722,11 @@ pub fn sadd(
 /// Returns 0 if the key doesn't exist.
 ///
 /// See the [Redis SCARD documentation](https://redis.io/commands/scard) for more details.
-pub fn scard(conn: Connection, key: String, timeout: Int) -> Result(Int, Error) {
+pub fn scard(
+  conn: Connection,
+  key: String,
+  timeout: Int,
+) -> Result(Int, Error) {
   commands.scard(key)
   |> execute(conn, _, timeout)
   |> result.try(expect_integer)
@@ -1912,7 +1924,11 @@ pub fn zincrby(
 /// Returns 0 if the key doesn't exist.
 ///
 /// See the [Redis ZCARD documentation](https://redis.io/commands/zcard) for more details.
-pub fn zcard(conn: Connection, key: String, timeout: Int) -> Result(Int, Error) {
+pub fn zcard(
+  conn: Connection,
+  key: String,
+  timeout: Int,
+) -> Result(Int, Error) {
   commands.zcard(key)
   |> execute(conn, _, timeout)
   |> result.try(expect_integer)
