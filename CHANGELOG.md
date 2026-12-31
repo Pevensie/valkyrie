@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.2.1 - 2026-12-31
+
+- Fixed replies being cut short or crashing when they arrived across multiple socket reads.
+
 ## 4.2.0 - 2026-05-16
 
 - Export `valkyrie.Msg` as a convenience alias for `bath.Msg(mug.Socket)`.
