@@ -100,7 +100,9 @@ pub fn has_errors(results: List(resp.Value)) -> Bool {
 ///   |> pipeline.to_results
 ///   |> result.partition
 /// ```
-pub fn to_results(results: List(resp.Value)) -> List(Result(resp.Value, String)) {
+pub fn to_results(
+  results: List(resp.Value),
+) -> List(Result(resp.Value, String)) {
   list.map(results, fn(value) {
     case value {
       resp.SimpleError(msg) | resp.BulkError(msg) -> Error(msg)
@@ -289,22 +291,38 @@ pub fn pexpiretime(pipeline: Pipeline, key: String) -> Pipeline {
 // -------------------------- //
 
 /// Adds LPUSH to the pipeline. See [`valkyrie.lpush`](/valkyrie.html#lpush) for more details.
-pub fn lpush(pipeline: Pipeline, key: String, values: List(String)) -> Pipeline {
+pub fn lpush(
+  pipeline: Pipeline,
+  key: String,
+  values: List(String),
+) -> Pipeline {
   Pipeline(commands: [commands.lpush(key, values), ..pipeline.commands])
 }
 
 /// Adds RPUSH to the pipeline. See [`valkyrie.rpush`](/valkyrie.html#rpush) for more details.
-pub fn rpush(pipeline: Pipeline, key: String, values: List(String)) -> Pipeline {
+pub fn rpush(
+  pipeline: Pipeline,
+  key: String,
+  values: List(String),
+) -> Pipeline {
   Pipeline(commands: [commands.rpush(key, values), ..pipeline.commands])
 }
 
 /// Adds LPUSHX to the pipeline. See [`valkyrie.lpushx`](/valkyrie.html#lpushx) for more details.
-pub fn lpushx(pipeline: Pipeline, key: String, values: List(String)) -> Pipeline {
+pub fn lpushx(
+  pipeline: Pipeline,
+  key: String,
+  values: List(String),
+) -> Pipeline {
   Pipeline(commands: [commands.lpushx(key, values), ..pipeline.commands])
 }
 
 /// Adds RPUSHX to the pipeline. See [`valkyrie.rpushx`](/valkyrie.html#rpushx) for more details.
-pub fn rpushx(pipeline: Pipeline, key: String, values: List(String)) -> Pipeline {
+pub fn rpushx(
+  pipeline: Pipeline,
+  key: String,
+  values: List(String),
+) -> Pipeline {
   Pipeline(commands: [commands.rpushx(key, values), ..pipeline.commands])
 }
 
@@ -314,7 +332,12 @@ pub fn llen(pipeline: Pipeline, key: String) -> Pipeline {
 }
 
 /// Adds LRANGE to the pipeline. See [`valkyrie.lrange`](/valkyrie.html#lrange) for more details.
-pub fn lrange(pipeline: Pipeline, key: String, start: Int, end: Int) -> Pipeline {
+pub fn lrange(
+  pipeline: Pipeline,
+  key: String,
+  start: Int,
+  end: Int,
+) -> Pipeline {
   Pipeline(commands: [commands.lrange(key, start, end), ..pipeline.commands])
 }
 
@@ -485,7 +508,11 @@ pub fn zscan(
 }
 
 /// Adds ZREM to the pipeline. See [`valkyrie.zrem`](/valkyrie.html#zrem) for more details.
-pub fn zrem(pipeline: Pipeline, key: String, members: List(String)) -> Pipeline {
+pub fn zrem(
+  pipeline: Pipeline,
+  key: String,
+  members: List(String),
+) -> Pipeline {
   Pipeline(commands: [commands.zrem(key, members), ..pipeline.commands])
 }
 
@@ -651,7 +678,11 @@ pub fn hgetall(pipeline: Pipeline, key: String) -> Pipeline {
 }
 
 /// Adds HMGET to the pipeline. See [`valkyrie.hmget`](/valkyrie.html#hmget) for more details.
-pub fn hmget(pipeline: Pipeline, key: String, fields: List(String)) -> Pipeline {
+pub fn hmget(
+  pipeline: Pipeline,
+  key: String,
+  fields: List(String),
+) -> Pipeline {
   Pipeline(commands: [commands.hmget(key, fields), ..pipeline.commands])
 }
 

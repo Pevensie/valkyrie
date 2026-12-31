@@ -118,7 +118,10 @@ pub fn can_decode_redis_8_hello_3_test() {
   |> should.be_ok
 }
 
-fn assert_only_decodes_when_complete(reply: String, expected: resp.Value) -> Nil {
+fn assert_only_decodes_when_complete(
+  reply: String,
+  expected: resp.Value,
+) -> Nil {
   let bits = bit_array.from_string(reply)
 
   list.range(0, bit_array.byte_size(bits) - 1)
