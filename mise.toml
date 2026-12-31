@@ -1,5 +1,5 @@
 [tools]
-gleam = "latest"
+gleam = "1.11"
 
 [tasks.test]
 run = [

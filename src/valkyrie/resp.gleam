@@ -358,9 +358,10 @@ fn decode_message(value: BitArray) -> Result(#(Value, BitArray), Nil) {
       )
       use value <- result.try(bit_array.to_string(value))
 
-      let assert <<"\r\n":utf8, rest:bits>> = rest
-      #(BulkString(value), rest)
-      |> Ok
+      case rest {
+        <<"\r\n":utf8, rest:bits>> -> Ok(#(BulkString(value), rest))
+        _ -> Error(Nil)
+      }
     }
 
     <<"!":utf8, rest:bits>> -> {
@@ -373,9 +374,10 @@ fn decode_message(value: BitArray) -> Result(#(Value, BitArray), Nil) {
       )
       use value <- result.try(bit_array.to_string(value))
 
-      let assert <<"\r\n":utf8, rest:bits>> = rest
-      #(BulkError(value), rest)
-      |> Ok
+      case rest {
+        <<"\r\n":utf8, rest:bits>> -> Ok(#(BulkError(value), rest))
+        _ -> Error(Nil)
+      }
     }
 
     <<"*":utf8, rest:bits>> -> {
@@ -447,7 +449,6 @@ fn consume_till_crlf(
     <<"\r\n":utf8, rest:bits>> -> Ok(#(storage, rest))
     <<ch:8, rest:bits>> ->
       consume_till_crlf(rest, bit_array.append(storage, <<ch>>))
-    <<>> -> Ok(#(storage, <<>>))
     _ -> Error(Nil)
   }
 }
